@@ -12,19 +12,18 @@ char* spcChar = "!\"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~";
 void bruteforce(char (*passwordArray)[9]) {
 	printf("===========브루트포스 시작============\n");
 	int getPassword = 0;
-	for (int g = 0; g < 5; g++) {
-		char bruteF[9];
-		
+	char bruteF[9];
+	for (int g = 4; g < 5; g++) {
 		printf("%d자리=====================\n", g + 4);
 
 		int asciisum = 0;
 
-		int tmp = 1;
+		double tmp = 1;
 		for (int i = 0; i < g + 4; i++) {
 			tmp = tmp * 94;
 		}
 
-		//printf("%d", asciisum);
+		//printf("%d, %ld", asciisum,tmp-1);
 		while (asciisum <= tmp - 1) {
 			memset(bruteF, 0x00, sizeof(bruteF));
 			for (int i = 0; i < g + 4; i++) {
@@ -34,7 +33,7 @@ void bruteforce(char (*passwordArray)[9]) {
 				}
 				bruteF[g + 3 - i] = 33 + (asciisum % n) / (n / 94);
 			}
-			//printf( "bruteF = %s\n", bruteF);
+			printf( "bruteF = %s\n", bruteF);
 
 			for (int i = 0; i < 350; i++) {
 				//printf("for loop i = %d\n", i);
@@ -43,24 +42,26 @@ void bruteforce(char (*passwordArray)[9]) {
 				//printf("passwordArray = %s, bruteF = %s\n", *(passwordArray + i), bruteF);
 				if (memcmp(*(passwordArray + i), bruteF, 8) == 0) {
 					getPassword++;
-					printf("%s 풀림!!!\n", bruteF);
+					printf("%s 풀림!!!\t %d개 풀렸습니다\n", bruteF, getPassword);
 					//exit(0);
 				}
-				
 			}
 			asciisum = asciisum + 1;
 			//printf("getPassword:%d", getPassword);
 			if (getPassword == 350) {
-
+				printf("\n\n모든 비밀번호가 풀렸습니다.");
 				break;
 			}
 
 
 		}
+		if (getPassword == 350) {
+			printf("\n\n모든 비밀번호가 풀렸습니다.");
+			break;
+		}
 
 	}
 
-	printf("\n\n모든 비밀번호가 풀렸습니다.");
 }
 
 
@@ -126,6 +127,7 @@ char* getPassword(int type, char (* passwordArray)[9]) {
 void generatePassword(char passwordArray[350][9]) {
 	srand(time(NULL));
 	for (int i = 0; i < 7; i++) {
+		printf("type%d 비밀번호 생성\n", i);
 		getPassword(i, &passwordArray[i * 50]);
 	}
 	//printf("\n숫자 비밀번호 생성\n");
